@@ -6,9 +6,10 @@ use cortex_m_rt::entry;
 use microbit::{
     board::Board,
     display::blocking::Display,
-    hal::{prelude::*, Timer, timer},
-};use rtt_target::{rtt_init_print, rprintln};
+    hal::{prelude::*, timer, Timer},
+};
 use panic_rtt_target as _;
+use rtt_target::{rprintln, rtt_init_print};
 
 const HEART_BITMAPS: [[[u8; 5]; 5]; 5] = [
     [
@@ -45,14 +46,14 @@ const HEART_BITMAPS: [[[u8; 5]; 5]; 5] = [
         [1, 0, 0, 0, 1],
         [0, 1, 0, 1, 0],
         [0, 0, 1, 0, 0],
-    ]
+    ],
 ];
 
 #[entry]
 fn main() -> ! {
     rtt_init_print!();
     let board = Board::take().unwrap();
-    
+
     let mut display = Display::new(board.display_pins);
     let mut timer = Timer::new(board.TIMER0);
 
@@ -71,7 +72,4 @@ fn display_heart(display: &mut Display, timer: &mut Timer<impl timer::Instance>)
     display.show(timer, HEART_BITMAPS[2], 2000);
     display.show(timer, HEART_BITMAPS[3], 150);
     display.show(timer, HEART_BITMAPS[4], 150);
-
-
-
 }
